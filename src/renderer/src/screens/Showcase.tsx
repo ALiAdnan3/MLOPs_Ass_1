@@ -1,3 +1,5 @@
+import { houseOf } from '../core/model/house'
+import { areaSummary, designStats } from '../planner/metrics'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import {
@@ -237,7 +239,9 @@ export function Showcase() {
   const preset = presetById(project.plot.presetId)?.label
   const beds = project.floors.flatMap((f) => f.rooms).filter((r) => ['master_bedroom', 'bedroom', 'guest_bedroom', 'kids_room'].includes(r.type)).length
   const floors = sortedFloors(project.floors).filter((f) => f.kind !== 'roof' && f.rooms.length).length
-  const total = project.floors.flatMap((f) => f.rooms).filter((r) => r.type !== 'void' && !spec(r.type).outdoor).reduce((a, r) => a + Math.abs(bbox(r.polygon).w * bbox(r.polygon).h), 0)
+  // the same figures the editor shows (one model, one number)
+  const total = areaSummary(houseOf(project)).totalFloorArea
+  const baths = designStats(houseOf(project)).bathrooms
 
   const pdf = async () => {
     setBusyPdf(true)
@@ -288,7 +292,7 @@ export function Showcase() {
             <div className="grow">
               <h1>{style.replace(/Villa$/, 'Home')}</h1>
               <p>
-                {styleTagline(project.exterior.style)} | {beds} BHK | {floors} {floors === 1 ? 'Floor' : 'Floors'} | {formatAreaFor(total, project.settings.units)} covered
+                {styleTagline(project.exterior.style)} | {beds} bedrooms | {baths} bathrooms | {floors} {floors === 1 ? 'floor' : 'floors'} | {formatAreaFor(total, project.settings.units)} total floor area
               </p>
             </div>
             <div className="sc-plot">
@@ -403,21 +407,9 @@ export function Showcase() {
   )
 }
 
+/** The house's style, stated plainly (no marketing slogans: the brochure states facts). */
 function styleTagline(style: string) {
-  switch (style) {
-    case 'luxury':
-      return 'Elegant Design | Spacious Living | Premium Lifestyle'
-    case 'luxury_classic':
-      return 'Marble Elegance | Classical Detail | Premium Lifestyle'
-    case 'european':
-      return 'Timeless Design | Grand Proportions'
-    case 'minimalist':
-      return 'Clean Lines | Light-filled Spaces'
-    case 'traditional':
-      return 'Warm Materials | Family Living'
-    default:
-      return 'Thoughtful Design | Comfortable Living'
-  }
+  return `${STYLE_TITLE[style as keyof typeof STYLE_TITLE] ?? 'Modern'} style`
 }
 
 function featureIcon(f: KeyFeature) {

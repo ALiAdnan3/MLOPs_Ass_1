@@ -167,7 +167,6 @@ export function Dashboard() {
           <SketchTools />
         </aside>
       </div>
-      <FeatureRow />
       {projectsOpen && <ProjectsDialog onClose={() => setProjectsOpen(false)} />}
     </div>
   )
@@ -176,7 +175,6 @@ export function Dashboard() {
 /* ── top navigation ──────────────────────────────────────────────────────── */
 
 function DashNav({ onProjects }: { onProjects: () => void }) {
-  const theme = useUI((s) => s.theme)
   const set = useUI((s) => s.set)
   const real = useProject((s) => hasHouse(s.project))
   const name = useProject((s) => s.project.name)
@@ -188,16 +186,20 @@ function DashNav({ onProjects }: { onProjects: () => void }) {
     set({ screen: 'workspace' })
     setMode(mode)
   }
-  const items: { label: string; icon: JSX.Element; on?: boolean; run: () => void }[] = [
-    { label: 'Home', icon: <HomeIcon />, on: true, run: () => {} },
-    { label: 'Design', icon: <PencilRuler />, run: () => go('plan') },
-    { label: 'Sketch', icon: <PenLine />, run: () => go('sketch') },
-    { label: 'Generate Designs', icon: <Sparkles />, run: () => set({ screen: 'wizard' }) },
-    { label: '3D View', icon: <Box />, run: () => go('3d') },
-    { label: 'Video Tour', icon: <Video />, run: () => go('drone') },
-    { label: 'Showcase', icon: <Images />, run: () => (real ? set({ screen: 'showcase' }) : go('plan')) },
-    { label: 'Materials', icon: <Palette />, run: () => go('materials') },
-    { label: 'Save / Export', icon: <Save />, run: () => (real ? useUI.getState().openDialog('export') : go('plan')) }
+  // grouped by the four journeys (plan a house, edit plan and 3D, see and share, drawings and cost)
+  const items: { label: string; icon: JSX.Element; on?: boolean; group: number; tip: string; run: () => void }[] = [
+    { label: 'Home', icon: <HomeIcon />, on: true, group: 0, tip: 'Home', run: () => {} },
+    { label: 'Generate Designs', icon: <Sparkles />, group: 1, tip: 'Plan a house: the guided planner', run: () => set({ screen: 'wizard' }) },
+    { label: 'Designs', icon: <LayoutGrid />, group: 1, tip: 'Plan a house: compare the generated designs', run: () => set({ screen: real ? 'designs' : 'wizard' }) },
+    { label: 'Sketch', icon: <PenLine />, group: 1, tip: 'Plan a house: draw it freehand', run: () => go('sketch') },
+    { label: 'Edit plan', icon: <PencilRuler />, group: 2, tip: 'Edit the plan in 2D with its 3D', run: () => go('plan') },
+    { label: '3D View', icon: <Box />, group: 2, tip: 'See the house in 3D', run: () => go('3d') },
+    { label: 'Materials', icon: <Palette />, group: 2, tip: 'Floors, walls and finishes', run: () => go('materials') },
+    { label: 'Walk', icon: <CirclePlay />, group: 3, tip: 'See and share: walk inside', run: () => go('walk') },
+    { label: 'Video Tour', icon: <Video />, group: 3, tip: 'See and share: drone tour', run: () => go('drone') },
+    { label: 'Showcase', icon: <Images />, group: 3, tip: 'See and share: brochure pictures', run: () => (real ? set({ screen: 'showcase' }) : go('plan')) },
+    { label: 'Cost', icon: <SlidersHorizontal />, group: 4, tip: 'Drawings and cost: approximate estimate', run: () => (real ? (set({ screen: 'workspace', rightTab: 'estimate', inspectorOpen: true }), setMode('plan')) : go('plan')) },
+    { label: 'Save / Export', icon: <Save />, group: 4, tip: 'Drawings and cost: drawings, 3D files, the project', run: () => (real ? useUI.getState().openDialog('export') : go('plan')) }
   ]
   const [menu, setMenu] = useState<{ x: number; y: number } | null>(null)
   return (
@@ -208,24 +210,24 @@ function DashNav({ onProjects }: { onProjects: () => void }) {
         </span>
         <span className="brand-text">
           <b>HomeForge AI</b>
-          <small>Design • Plan • Visualize • Build</small>
+          <small>Design. Generate. Customize. Experience.</small>
         </span>
       </div>
       <div className="drag" />
       <nav className="dash-links">
-        {items.map((i) => (
-          <button key={i.label} className={i.on ? 'on' : ''} onClick={i.run} aria-label={i.label} data-tip={i.label}>
-            {i.icon}
-            <span>{i.label}</span>
-          </button>
+        {items.map((i, n) => (
+          <span key={i.label} className="dash-link-wrap">
+            {n > 0 && items[n - 1].group !== i.group && <span className="dash-link-sep" aria-hidden />}
+            <button className={i.on ? 'on' : ''} onClick={i.run} aria-label={i.label} data-tip={i.tip}>
+              {i.icon}
+              <span>{i.label}</span>
+            </button>
+          </span>
         ))}
       </nav>
       <div className="drag" />
       <button className="icon-btn" aria-label="Projects" data-tip="Open, recent and templates" onClick={onProjects}>
         <FolderOpen />
-      </button>
-      <button className="icon-btn" aria-label={theme === 'dark' ? 'Light theme' : 'Dark theme'} data-tip={theme === 'dark' ? 'Light theme' : 'Dark theme'} onClick={() => set({ theme: theme === 'dark' ? 'light' : 'dark' })}>
-        {theme === 'dark' ? <Sun /> : <Moon />}
       </button>
       <button className="icon-btn" aria-label="Settings" data-tip="Settings" onClick={() => useUI.getState().openDialog('settings')}>
         <Settings />
@@ -245,7 +247,6 @@ function DashNav({ onProjects }: { onProjects: () => void }) {
             { heading: real ? name : 'HomeForge AI' },
             { label: 'Open, recent and templates…', onClick: onProjects },
             ...(real ? [{ label: 'Save project', shortcut: 'Ctrl+S', onClick: () => void saveProject() }] : []),
-            { label: theme === 'dark' ? 'Light theme' : 'Dark theme', onClick: () => set({ theme: theme === 'dark' ? 'light' : 'dark' }) },
             { label: 'Keyboard shortcuts', onClick: () => useUI.getState().openDialog('shortcuts') },
             { label: 'Settings', onClick: () => useUI.getState().openDialog('settings') }
           ]}
@@ -391,6 +392,7 @@ function SetupPanel(props: { project: Project | null; onDesigns: (d: DesignOptio
             <Wand2 size={13} /> Fill in
           </button>
         </div>
+        {!prompt.trim() && <small className="plan-hint">Type what you need above, or set the size and requirements below.</small>}
         <div className="row" style={{ gap: 6, marginTop: 6 }}>
           <button className="btn sm ghost" onClick={() => void openDemoHouse('home')}>
             <CirclePlay size={13} /> Demo house
@@ -1096,14 +1098,14 @@ function VideoCard({ shown }: { shown: Project | null }) {
   }
   return (
     <article className="dash-video" style={img ? { backgroundImage: `linear-gradient(rgba(8,16,29,.25), rgba(8,16,29,.7)), url("${img}")` } : undefined}>
-      <span className="video-title">View This Design in Detail</span>
+      <span className="video-title">Tour this house</span>
       <button className="play" onClick={() => go('full')} aria-label="Play the drone tour">
         <Play />
       </button>
       <div className="seg">
-        <button onClick={() => go('exterior')}>Drone Tour</button>
-        <button onClick={() => go('interior')}>Interior Tour</button>
-        <button onClick={() => go('flyover')}>Exterior Views</button>
+        <button onClick={() => go('exterior')}>Drone</button>
+        <button onClick={() => go('interior')}>Inside</button>
+        <button onClick={() => go('flyover')}>Outside</button>
       </div>
     </article>
   )
@@ -1150,7 +1152,7 @@ const SWATCHES: Record<string, { id: string; name: string }[]> = {
   ]
 }
 const MAT_TABS: { key: string; label: string; cats: MaterialCategory[] }[] = [
-  { key: 'marble', label: 'Marble / Stone', cats: ['marble', 'granite', 'stone'] },
+  { key: 'marble', label: 'Stone', cats: ['marble', 'granite', 'stone'] },
   { key: 'wood', label: 'Wood', cats: ['wood'] },
   { key: 'tiles', label: 'Tiles', cats: ['ceramic', 'porcelain'] },
   { key: 'other', label: 'Others', cats: ['paint', 'wallpaper', 'concrete', 'brick', 'fabric'] }
@@ -1253,7 +1255,7 @@ function FinishesPanel(props: { project: Project | null; view: Project | null; c
         {!preview && props.view && <span className="spinner" />}
         <div className="fin-foot">
           <span className="applied">
-            Applied to:{' '}
+            <span className="applied-label">Applied to:</span>
             <select className="field" value={cur?.r.id ?? ''} onChange={(e) => props.setRoomId(e.target.value)} aria-label="Room the finish goes on">
               {props.rooms.map(({ f, r }) => (
                 <option key={r.id} value={r.id}>
@@ -1261,7 +1263,7 @@ function FinishesPanel(props: { project: Project | null; view: Project | null; c
                 </option>
               ))}
             </select>{' '}
-            <b>{surface === 'floor' ? 'Floor' : 'Walls'}</b>
+            <b className="applied-surface">{surface === 'floor' ? 'Floor' : 'Walls'}</b>
           </span>
           <button className="btn sm" onClick={changeMaterial}>
             Change Material
@@ -1458,41 +1460,6 @@ function SketchTools() {
 }
 
 /* ── bottom: key features ────────────────────────────────────────────────── */
-
-function FeatureRow() {
-  const real = useProject((s) => hasHouse(s.project))
-  const go = (mode: Parameters<typeof setMode>[0]) => {
-    if (!real) return useUI.getState().toast({ kind: 'info', title: 'Generate or open a house first' })
-    useUI.getState().set({ screen: 'workspace' })
-    setMode(mode)
-  }
-  const features: { title: string; text: string; icon: JSX.Element; run: () => void }[] = [
-    { title: 'Design Your Home', text: 'Adjust length, width, height, rooms, floors, etc.', icon: <PencilRuler />, run: () => useUI.getState().set({ screen: 'wizard' }) },
-    { title: 'Upload Materials', text: 'Use your own marble, stone or tiles and see 3D results.', icon: <ImageIcon />, run: () => go('materials') },
-    { title: 'Generate Designs', text: 'Get several house designs based on your requirements.', icon: <Sparkles />, run: () => useUI.getState().set({ screen: 'wizard' }) },
-    { title: '3D Visualization', text: 'See your design in 3D, interior and exterior.', icon: <Box />, run: () => go('3d') },
-    { title: 'Sketch & Plan', text: 'Draw your own sketches and convert them to 3D.', icon: <PenLine />, run: () => go('sketch') },
-    { title: 'Video Tour', text: 'Explore with drone views and walkthroughs.', icon: <Video />, run: () => go('drone') },
-    { title: 'Edit & Customize', text: 'Resize, change materials, move walls, add features.', icon: <Layers3 />, run: () => go('plan') },
-    { title: 'Save & Export', text: 'Save your design, download plans or share.', icon: <Share2 />, run: () => (real ? useUI.getState().openDialog('export') : go('plan')) }
-  ]
-  return (
-    <footer className="dash-features">
-      <h4>Key Features of This App</h4>
-      <div className="dash-feature-row">
-        {features.map((f) => (
-          <button key={f.title} className="dash-feature" onClick={f.run}>
-            <span className="ico">{f.icon}</span>
-            <span>
-              <b>{f.title}</b>
-              <small>{f.text}</small>
-            </span>
-          </button>
-        ))}
-      </div>
-    </footer>
-  )
-}
 
 /* ── open / recent / templates ───────────────────────────────────────────── */
 

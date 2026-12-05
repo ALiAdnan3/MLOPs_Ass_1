@@ -41,6 +41,7 @@ export function Workspace() {
     }
   }, [floors, floorId, set])
   const docked = mode === 'plan' || mode === '3d'
+  const dockOpen = useUI((s) => s.dockOpen)
   const splitView = mode === 'plan' && split
   return (
     <>
@@ -70,10 +71,8 @@ export function Workspace() {
                   <div className="pane-body">
                     <PlanView />
                     <ToolOptions />
-                    <div className="overlay faint plan-note" style={{ left: 12, bottom: 10, fontSize: 11, maxWidth: 520, pointerEvents: 'none' }}>
-                      {DISCLAIMER}
-                    </div>
                   </div>
+                  <footer className="pane-foot">{DISCLAIMER}</footer>
                 </section>
               )}
               {splitView && (
@@ -96,8 +95,8 @@ export function Workspace() {
                 </Suspense>
               )}
             </ErrorBoundary>
-            {!docked && mode !== 'present' && mode !== 'walk' && mode !== 'drone' && (
-              <div className="overlay" style={{ left: 12, top: 12 }}>
+            {(!docked || !dockOpen) && mode !== 'plan' && mode !== 'present' && mode !== 'walk' && mode !== 'drone' && (
+              <div className="overlay floor-overlay" style={{ left: 12, top: 64 }}>
                 <FloorStack />
               </div>
             )}
@@ -129,13 +128,22 @@ function PlanHeader() {
   return (
     <header className="pane-head">
       <span className="pane-title">2D Floor Plan</span>
-      <select className="field pane-select" value={floorId} onChange={(e) => set({ floorId: e.target.value, selection: [] })} aria-label="Floor">
+      <select className="field pane-select floor-select" value={floorId} onChange={(e) => set({ floorId: e.target.value, selection: [] })} aria-label="Floor">
         {sortedFloors(floors).map((f) => (
           <option key={f.id} value={f.id}>
-            {f.name} floor
+            {f.name}
           </option>
         ))}
       </select>
+      <div className="floor-chips" role="radiogroup" aria-label="Floors">
+        {sortedFloors(floors)
+          .filter((f) => f.kind !== 'roof')
+          .map((f) => (
+            <button key={f.id} role="radio" aria-checked={f.id === floorId} className={`floor-chip ${f.id === floorId ? 'on' : ''}`} style={{ ['--chip' as string]: f.level < 0 ? 'var(--chip-walnut)' : f.level === 0 ? 'var(--tape)' : f.level % 2 ? 'var(--chip-brass)' : 'var(--chip-sage)' }} onClick={() => set({ floorId: f.id, selection: [] })}>
+              {f.name}
+            </button>
+          ))}
+      </div>
       <span className="pane-sep" />
       <IconButton icon={<ZoomOut />} label="Zoom out" onClick={() => zoom(1 / 1.25)} />
       <IconButton icon={<ZoomIn />} label="Zoom in" onClick={() => zoom(1.25)} />

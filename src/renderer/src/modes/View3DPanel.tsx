@@ -56,7 +56,13 @@ export function View3DPanel() {
         </div>
         <div className="prop">
           <label>Season</label>
-          <Seg value={String(SEASONS.reduce((b, s) => (Math.abs(s.day - L.dayOfYear) < Math.abs(b.day - L.dayOfYear) ? s : b)).day)} onChange={(v) => upd('Season', (l) => void (l.dayOfYear = Number(v)))} options={SEASONS.map((s) => ({ value: String(s.day), label: s.label }))} />
+          <select className="field" aria-label="Season" value={String(SEASONS.reduce((b, s) => (Math.abs(s.day - L.dayOfYear) < Math.abs(b.day - L.dayOfYear) ? s : b)).day)} onChange={(e) => upd('Season', (l) => void (l.dayOfYear = Number(e.target.value)))}>
+            {SEASONS.map((s) => (
+              <option key={s.day} value={String(s.day)}>
+                {s.label}
+              </option>
+            ))}
+          </select>
         </div>
         <div className="prop">
           <label>City</label>

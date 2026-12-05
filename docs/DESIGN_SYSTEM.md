@@ -1,3 +1,5 @@
+> **Superseded (2026-12):** the app was redesigned, and it is light only. The current design system is `DESIGN.md` at the repository root (the "Sample Board" world). This file describes the previous look and is kept for history.
+
 # HomeForge AI — Design System
 
 Subject: residential architecture for Pakistani homeowners — plots in marla/kanal, brick and

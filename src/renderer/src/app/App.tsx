@@ -24,12 +24,11 @@ export function App() {
 
   useEffect(() => {
     platform.settings.get().then((s) => {
-      const theme = s.theme === 'system' ? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : s.theme
-      // ?quality=low|medium|high|ultra and ?theme=light|dark override saved settings (testing, weak GPUs)
+      // the app is light only (2026-12 redesign); a saved dark theme is ignored
+      // ?quality=low|medium|high|ultra overrides the saved quality (testing, weak GPUs)
       const q = new URLSearchParams(location.search)
       const qq = q.get('quality') as typeof s.quality | null
-      const qt = q.get('theme') as 'light' | 'dark' | null
-      useUI.getState().set({ theme: qt ?? theme, quality: qq ?? s.quality, uiMode: (q.get('ui') as typeof s.uiMode | null) ?? s.uiMode })
+      useUI.getState().set({ theme: 'light', quality: qq ?? s.quality, uiMode: (q.get('ui') as typeof s.uiMode | null) ?? s.uiMode })
       configureAutosave(s.autosaveSeconds)
       // a graphics setting that did not work was switched back at start-up: say so once
       if (s.graphicsFailed) {

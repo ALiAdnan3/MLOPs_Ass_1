@@ -106,13 +106,6 @@ function SettingsDialog({ onClose }: { onClose: () => void }) {
           {app && (
             <>
               <div className="prop">
-                <label>Theme</label>
-                <Seg value={app.theme} onChange={async (v) => {
-                    setApp(await platform.settings.set({ theme: v }))
-                    set({ theme: v === 'system' ? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : v })
-                  }} options={[{ value: 'dark', label: 'Dark' }, { value: 'light', label: 'Light' }, { value: 'system', label: 'System' }]} />
-              </div>
-              <div className="prop">
                 <label>Interface</label>
                 <Seg value={app.uiMode} onChange={async (v) => {
                     setApp(await platform.settings.set({ uiMode: v }))

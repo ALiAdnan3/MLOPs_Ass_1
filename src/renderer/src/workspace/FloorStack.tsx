@@ -13,6 +13,14 @@ import { uid } from '../core/model/ids'
  * ground line under Ground and the basement below grade. Click to edit a floor; the eye hides
  * it; "All" shows every floor in 3D.
  */
+/** Each floor's sample-tile colour: walnut below grade, verdigris ground, brass and sage above, slate roof. */
+function floorChip(f: Floor) {
+  if (f.kind === 'roof') return 'var(--chip-slate)'
+  if (f.level < 0) return 'var(--chip-walnut)'
+  if (f.level === 0) return 'var(--tape)'
+  return f.level % 2 ? 'var(--chip-brass)' : 'var(--chip-sage)'
+}
+
 export function FloorStack() {
   const floors = useProject((s) => s.project.floors)
   const floorId = useUI((s) => s.floorId)
@@ -56,6 +64,7 @@ export function FloorStack() {
           {f.level === -1 && <div className="ground-line" aria-hidden />}
           <div
             className={`floor-slab ${f.kind === 'roof' ? 'roof' : ''} ${f.id === floorId ? 'on' : ''} ${f.visible ? '' : 'hidden-floor'}`}
+            style={{ ['--chip' as string]: floorChip(f) }}
             onClick={() => pick(f)}
             onContextMenu={(e) =>
               openContextMenu(e, [

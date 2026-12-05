@@ -1,87 +1,120 @@
-/* HomeForge AI design tokens — see docs/DESIGN_SYSTEM.md */
-:root,
-:root[data-theme='dark'] {
-  /* Midnight: navy surfaces, blue for active/primary, cyan for snapping/hover */
-  --bg: #08101d;
-  --canvas: #0b1424;
-  --panel: #0e1829;
-  --panel-2: #0b1423;
-  --raised: #142237;
-  --raised-2: #1b2c46;
-  --line: #22344f;
-  --line-soft: #172740;
-  --text: #e8eef7;
-  --text-2: #9eadc2;
-  --text-3: #63738b;
-  --tape: #2f7bff;
-  --tape-ink: #ffffff;
-  --tape-soft: rgba(47, 123, 255, 0.16);
-  --chalk: #38bdf8;
-  --chalk-soft: rgba(56, 189, 248, 0.14);
-  /* data marks (validated with the dataviz palette checker against --panel) */
-  --chart-1: #4199cc;
-  --danger: #ef5a52;
-  --danger-soft: rgba(239, 90, 82, 0.14);
-  --warn: #e3a948;
-  --ok: #3fbf86;
-  --ok-soft: rgba(63, 191, 134, 0.14);
-  --shadow-float: 0 14px 36px rgba(0, 4, 12, 0.55), 0 0 0 1px rgba(120, 160, 230, 0.06);
-  --scrim: rgba(3, 7, 14, 0.66);
-  --pane-head: #0c1626;
-  color-scheme: dark;
+/*
+ * HomeForge AI design tokens: the Sample Board world (2026-12 redesign, light only).
+ * See .impeccable/surfaces and DESIGN.md. An architect's finish sample board: board-white
+ * ground, white mount panels, ink, one verdigris action colour, material chips.
+ */
+
+@font-face {
+  font-family: 'Hanken Grotesk';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('./fonts/hanken-grotesk-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Hanken Grotesk';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('./fonts/hanken-grotesk-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-:root[data-theme='light'] {
-  --bg: #e9eef5;
-  --canvas: #ffffff;
-  --panel: #ffffff;
-  --panel-2: #f5f8fc;
-  --raised: #eef2f8;
-  --raised-2: #e1e8f2;
-  --line: #ccd6e3;
-  --line-soft: #e1e7f0;
-  --text: #0f1b2d;
-  --text-2: #4a5a70;
-  --text-3: #8191a7;
-  --tape: #1f6feb;
+:root,
+:root[data-theme='light'],
+:root[data-theme='dark'] {
+  /* one tonal ramp: every neutral in the app is one of these ten steps */
+  --n0: #ffffff;
+  --n1: #faf9f7;
+  --n2: #f6f5f2;
+  --n3: #f0eeea;
+  --n4: #e4e2dd;
+  --n5: #cfccc5;
+  --n6: #a29f98;
+  --n7: #6b6f6c;
+  --n8: #3f4341;
+  --n9: #1e2124;
+
+  /* surfaces */
+  --bg: var(--n2); /* the board */
+  --canvas: var(--n0);
+  --panel: var(--n0); /* mount panels */
+  --panel-2: var(--n1);
+  --raised: var(--n3);
+  --raised-2: var(--n4);
+  --line: var(--n4);
+  --line-soft: #ecebe7;
+  --text: var(--n9);
+  --text-2: #565a57;
+  --text-3: var(--n7);
+  --pane-head: var(--n0);
+
+  /* the one action colour: verdigris, only where something can be done or is selected */
+  --tape: #1f6f68;
+  --tape-hover: #195c56;
   --tape-ink: #ffffff;
-  --tape-soft: rgba(31, 111, 235, 0.12);
-  --chalk: #0e8ac7;
-  --chalk-soft: rgba(14, 138, 199, 0.12);
-  --chart-1: #1f7fb5;
-  --danger: #c9372c;
-  --danger-soft: rgba(201, 55, 44, 0.1);
-  --warn: #b27b00;
-  --ok: #23875a;
-  --ok-soft: rgba(35, 135, 90, 0.1);
-  --shadow-float: 0 14px 36px rgba(15, 30, 55, 0.16), 0 0 0 1px rgba(15, 30, 55, 0.06);
-  --scrim: rgba(25, 38, 58, 0.35);
-  --pane-head: #f5f8fc;
+  --tape-soft: rgba(31, 111, 104, 0.1);
+  --tape-line: rgba(31, 111, 104, 0.35);
+
+  /* snapping and alignment guides on the plan */
+  --chalk: #2b7aa8;
+  --chalk-soft: rgba(43, 122, 168, 0.1);
+
+  /* material chips: floors, finishes, categories */
+  --chip-marble: #eceae6;
+  --chip-beige: #d9cfc0;
+  --chip-walnut: #5b3a29;
+  --chip-sage: #7e9a86;
+  --chip-brass: #b8913a;
+  --chip-slate: #4d5a63;
+
+  /* state */
+  --chart-1: #1f6f68;
+  --danger: #b4412c;
+  --danger-soft: rgba(180, 65, 44, 0.09);
+  --warn: #9a6400;
+  --ok: #2f7d4f;
+  --ok-soft: rgba(47, 125, 79, 0.1);
+
+  /* depth: offset, soft, warm-neutral shadows */
+  --shadow-sm: 0 1px 2px rgba(30, 33, 36, 0.06);
+  --shadow: 0 2px 8px rgba(30, 33, 36, 0.06), 0 1px 2px rgba(30, 33, 36, 0.05);
+  --shadow-lift: 0 8px 20px rgba(30, 33, 36, 0.1), 0 2px 4px rgba(30, 33, 36, 0.06);
+  --shadow-float: 0 18px 40px rgba(30, 33, 36, 0.14), 0 2px 6px rgba(30, 33, 36, 0.06);
+  --scrim: rgba(30, 33, 36, 0.32);
   color-scheme: light;
 }
 
 :root {
-  --font: 'Archivo Variable', Archivo, 'Segoe UI', system-ui, sans-serif;
-  --r-sm: 3px;
-  --r: 4px;
-  --r-lg: 8px;
-  --titlebar: 56px;
-  --statusbar: 34px;
+  --font: 'Hanken Grotesk', 'Segoe UI', system-ui, sans-serif;
+  --r-sm: 6px;
+  --r: 10px;
+  --r-lg: 16px;
+  --titlebar: 60px;
+  --statusbar: 32px;
   --toolbar: 48px;
-  --inspector: 312px;
-  --fs-11: 11px;
-  --fs-12: 12px;
-  --fs-13: 13px;
+  --inspector: 320px;
+  --fs-11: 11.5px;
+  --fs-12: 12.5px;
+  --fs-13: 13.5px;
   --fs-15: 15px;
   --fs-18: 18px;
   --fs-24: 24px;
-  --fs-36: 36px;
+  --fs-36: 34px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+::selection {
+  background: rgba(31, 111, 104, 0.18);
+  color: var(--text);
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
     --ease: steps(1);
+    --ease-out: steps(1);
   }
   *,
   *::before,

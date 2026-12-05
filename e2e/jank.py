@@ -84,7 +84,7 @@ with sync_playwright() as p:
 
     pg.wait_for_timeout(3000)
     start(pg)
-    pg.locator(".dash-links button[aria-label='Design']").click()
+    pg.locator(".dash-links button[aria-label='Edit plan']").click()
     pg.wait_for_timeout(2500)
     stop(pg, "5_open_plan_editor")
 

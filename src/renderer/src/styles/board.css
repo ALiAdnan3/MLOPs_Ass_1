@@ -1,0 +1,1047 @@
+/*
+ * Sample Board component layer (2026-12 redesign). Loaded after app.css, dashboard.css and
+ * showcase.css: it restyles the shared primitives and the app shell in the Sample Board world
+ * (board ground, white mount panels, one verdigris action colour, material chips). The chip is
+ * the signature move: anything you pick (a finish, a floor, a design) is a chip that lifts 2px
+ * and takes a teal edge when chosen.
+ */
+
+/* ── Base ─────────────────────────────────────────────────────────────────── */
+body {
+  font-size: var(--fs-13);
+  font-weight: 450;
+  letter-spacing: -0.003em;
+}
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+:focus-visible {
+  outline: 2px solid var(--tape);
+  outline-offset: 2px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--n5);
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--n6);
+  background-clip: padding-box;
+}
+a {
+  color: var(--tape);
+  text-underline-offset: 3px;
+}
+.wide {
+  font-stretch: 100%;
+}
+.narrow {
+  font-stretch: 100%;
+}
+
+/* ── Buttons: step up on hover, press on click ────────────────────────────── */
+.btn {
+  height: 34px;
+  padding: 0 14px;
+  border-radius: var(--r);
+  border: 1px solid var(--n4);
+  background: var(--n0);
+  color: var(--text);
+  font-weight: 550;
+  box-shadow: var(--shadow-sm);
+  transition: background 0.15s var(--ease), border-color 0.15s var(--ease), box-shadow 0.15s var(--ease), transform 0.15s var(--ease-out);
+}
+.btn:hover {
+  background: var(--n1);
+  border-color: var(--n5);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow);
+}
+.btn:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: var(--shadow-sm);
+}
+.btn:disabled,
+.btn:disabled:hover {
+  opacity: 0.45;
+  transform: none;
+  box-shadow: none;
+}
+.btn.primary {
+  background: var(--tape);
+  border-color: var(--tape);
+  color: var(--tape-ink);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(31, 111, 104, 0.25);
+}
+.btn.primary:hover {
+  background: var(--tape-hover);
+  border-color: var(--tape-hover);
+  filter: none;
+  box-shadow: 0 4px 12px rgba(31, 111, 104, 0.28);
+}
+.btn.ghost {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+.btn.ghost:hover {
+  background: var(--n3);
+  box-shadow: none;
+}
+.btn.danger {
+  color: var(--danger);
+}
+.btn.lg {
+  height: 42px;
+  padding: 0 20px;
+  font-size: var(--fs-15);
+  border-radius: 12px;
+}
+.btn.sm {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-size: var(--fs-12);
+}
+.btn svg {
+  width: 16px;
+  height: 16px;
+}
+.icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r);
+  color: var(--text-2);
+  transition: background 0.15s var(--ease), color 0.15s var(--ease), transform 0.15s var(--ease-out);
+}
+.icon-btn:hover {
+  background: var(--n3);
+  color: var(--text);
+}
+.icon-btn:active {
+  transform: scale(0.94);
+}
+.icon-btn.active {
+  background: var(--tape-soft);
+  color: var(--tape);
+  border-color: var(--tape-line);
+}
+.icon-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* ── Fields ───────────────────────────────────────────────────────────────── */
+.field {
+  height: 34px;
+  border-radius: var(--r);
+  border: 1px solid var(--n4);
+  background: var(--n0);
+  padding: 0 10px;
+  transition: border-color 0.15s var(--ease), box-shadow 0.15s var(--ease);
+}
+.field:hover {
+  border-color: var(--n5);
+}
+.field:focus {
+  border-color: var(--tape);
+  box-shadow: 0 0 0 3px var(--tape-soft);
+}
+.field::placeholder {
+  color: var(--n6);
+}
+textarea.field {
+  padding: 10px 12px;
+}
+select.field {
+  padding-right: 6px;
+}
+input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+}
+.switch {
+  width: 36px;
+  height: 22px;
+  border-radius: 11px;
+  background: var(--n4);
+  border: 1px solid var(--n4);
+}
+.switch::after {
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  background: var(--n0);
+  box-shadow: 0 1px 2px rgba(30, 33, 36, 0.25);
+}
+.switch.on::after {
+  transform: translateX(14px);
+}
+input[type='range']::-webkit-slider-runnable-track {
+  height: 4px;
+  background: linear-gradient(to right, var(--tape) 0 var(--fill, 50%), var(--n4) var(--fill, 50%) 100%);
+}
+input[type='range']::-webkit-slider-thumb {
+  width: 18px;
+  height: 18px;
+  margin-top: -7px;
+  background: var(--n0);
+  border: 2px solid var(--tape);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ── Segmented control ────────────────────────────────────────────────────── */
+.seg {
+  background: var(--n3);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 3px;
+  gap: 2px;
+}
+.seg button {
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 9px;
+  font-size: var(--fs-12);
+  font-weight: 550;
+  transition: background 0.15s var(--ease), color 0.15s var(--ease);
+}
+.seg button.on {
+  background: var(--n0);
+  color: var(--text);
+  box-shadow: var(--shadow-sm), 0 0 0 1px rgba(30, 33, 36, 0.04);
+}
+.kbd {
+  border-radius: 5px;
+  border-color: var(--n4);
+  background: var(--n1);
+}
+
+/* ── Menus, tooltips ──────────────────────────────────────────────────────── */
+.menu {
+  border-radius: 14px;
+  border: 1px solid var(--n4);
+  padding: 6px;
+}
+.menu-item {
+  height: 34px;
+  border-radius: 8px;
+  padding: 0 10px;
+}
+.menu-item:hover,
+.menu-item.focus {
+  background: var(--n3);
+}
+.menu-label {
+  padding: 8px 10px 4px;
+  font-weight: 600;
+}
+.tip {
+  background: var(--n9);
+  color: var(--n0);
+  border-radius: 8px;
+  padding: 6px 10px;
+  box-shadow: var(--shadow);
+}
+.tip .kbd {
+  background: transparent;
+  color: var(--n0);
+}
+
+/* ── Modal ────────────────────────────────────────────────────────────────── */
+.modal {
+  border-radius: 20px;
+  border: 1px solid var(--n4);
+}
+.modal-head {
+  padding: 22px 24px 8px;
+}
+.modal-head h2 {
+  font-size: 20px;
+  font-stretch: 100%;
+}
+.modal-body {
+  padding: 10px 24px 18px;
+}
+.modal-foot {
+  padding: 14px 24px 18px;
+  border-top: 1px solid var(--n4);
+}
+
+/* ── Toasts: a tinted card, never a side bar ──────────────────────────────── */
+.toast {
+  border-left: 1px solid var(--n4);
+  border: 1px solid var(--n4);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+.toast.success {
+  border-color: color-mix(in srgb, var(--ok) 35%, var(--n4));
+  background: color-mix(in srgb, var(--ok) 6%, var(--n0));
+}
+.toast.warning {
+  border-color: color-mix(in srgb, var(--warn) 35%, var(--n4));
+  background: color-mix(in srgb, var(--warn) 6%, var(--n0));
+}
+.toast.error {
+  border-color: color-mix(in srgb, var(--danger) 35%, var(--n4));
+  background: color-mix(in srgb, var(--danger) 6%, var(--n0));
+}
+.busy-card {
+  border-radius: 16px;
+  border: 1px solid var(--n4);
+}
+
+/* ── Title bar ────────────────────────────────────────────────────────────── */
+.titlebar {
+  background: var(--n0);
+  border-bottom: 1px solid var(--n4);
+  gap: 12px;
+}
+.brand-tile {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--tape);
+  box-shadow: none;
+}
+.brand-text b {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.brand-text small {
+  color: var(--text-3);
+  opacity: 1;
+}
+.menubar button {
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-weight: 500;
+}
+.menubar button:hover,
+.menubar button.open {
+  background: var(--n3);
+}
+.project-pill {
+  height: 36px;
+  border: 1px solid var(--n4);
+  border-radius: 10px;
+  background: var(--n0);
+  box-shadow: var(--shadow-sm);
+}
+.modes {
+  background: var(--n3);
+  border: 1px solid transparent;
+  border-radius: 14px;
+  padding: 4px;
+  gap: 2px;
+}
+.modes button {
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  color: var(--text-2);
+  font-weight: 550;
+  transition: background 0.15s var(--ease), color 0.15s var(--ease), box-shadow 0.15s var(--ease);
+}
+.modes button:hover {
+  background: color-mix(in srgb, var(--n0) 60%, transparent);
+  color: var(--text);
+}
+.modes button.on {
+  background: var(--n0);
+  border-color: transparent;
+  color: var(--text);
+  box-shadow: var(--shadow-sm), 0 0 0 1px rgba(30, 33, 36, 0.04);
+}
+.modes button.on svg {
+  color: var(--tape);
+}
+
+/* ── Workspace: white mount panels on the board ───────────────────────────── */
+.workspace {
+  background: var(--bg);
+  gap: 12px;
+  padding: 12px;
+}
+.sidebar {
+  border: 1px solid var(--n4);
+  border-radius: var(--r-lg);
+  background: var(--n0);
+  padding: 8px;
+}
+.inspector {
+  border: 1px solid var(--n4);
+  border-radius: var(--r-lg);
+  background: var(--n0);
+  overflow: hidden;
+}
+.side-tool {
+  border-radius: 10px;
+  height: 34px;
+}
+.side-tool:hover {
+  background: var(--n3);
+}
+.side-tool.on {
+  background: var(--tape);
+  color: var(--tape-ink);
+}
+.side-head {
+  font-weight: 650;
+}
+.stage:has(> .pane) {
+  gap: 12px;
+  padding: 0;
+  background: var(--bg);
+}
+.pane {
+  container-type: inline-size;
+  border: 1px solid var(--n4);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+}
+.pane-head {
+  height: 48px;
+  padding: 0 8px 0 10px;
+  background: var(--n0);
+  border-bottom: 1px solid var(--line-soft);
+}
+.pane-title {
+  height: 32px;
+  padding: 0 8px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  font-size: var(--fs-15);
+  font-weight: 650;
+}
+.dock {
+  height: 200px;
+  gap: 12px;
+  padding: 12px 0 0;
+}
+/* a narrow pane (plan beside 3D) drops its title: the floor picker names the view */
+@container (max-width: 600px) {
+  .pane-title {
+    display: none;
+  }
+}
+.dock-card {
+  border: 1px solid var(--n4);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+}
+.dock-card > header {
+  height: 40px;
+  padding: 0 14px;
+}
+.dock-card h4 {
+  font-size: var(--fs-13);
+  font-weight: 650;
+}
+.dock-body {
+  padding: 0 14px 14px;
+}
+.dock-tabs button {
+  height: 28px;
+  border-radius: 8px;
+  border-color: var(--n4);
+  background: var(--n0);
+  font-weight: 550;
+}
+.dock-tabs button.on {
+  background: var(--tape);
+  border-color: var(--tape);
+}
+.dock-tabs .more {
+  color: var(--tape);
+}
+.dock-target b {
+  color: var(--tape);
+}
+
+/* chips: swatches, projects and floors lift and take a teal edge when chosen */
+.dock-swatch .img {
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px var(--n4);
+  transition: transform 0.18s var(--ease-out), box-shadow 0.18s var(--ease), border-color 0.18s var(--ease);
+}
+.dock-swatch:hover .img {
+  border-color: transparent;
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 1px var(--n5), var(--shadow-lift);
+}
+.dock-swatch.on .img {
+  border-color: var(--tape);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift);
+}
+.dock-project {
+  border-radius: 12px;
+  border-color: var(--n4);
+  background: var(--n0);
+  transition: transform 0.18s var(--ease-out), box-shadow 0.18s var(--ease);
+}
+.dock-project:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift);
+}
+.dock-project.on {
+  border-color: var(--tape);
+  box-shadow: 0 0 0 1px var(--tape);
+}
+.dock-project .img {
+  border-radius: 8px;
+  background: linear-gradient(160deg, var(--chip-sage), var(--tape));
+}
+
+/* the floor stack: each floor is a sample tile with its material strip */
+.floor-stack {
+  gap: 6px;
+  width: 100%;
+  padding: 2px;
+  background: transparent;
+  backdrop-filter: none;
+  border: none;
+}
+.floor-slab {
+  height: 36px;
+  border: 1px solid var(--n4);
+  border-radius: 10px;
+  background: var(--n0);
+  padding: 0 6px 0 10px;
+  color: var(--text-2);
+  font-weight: 600;
+  overflow: hidden;
+  transition: transform 0.18s var(--ease-out), box-shadow 0.18s var(--ease), border-color 0.18s var(--ease);
+}
+/* each floor leads with its material swatch */
+.floor-slab::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  margin-right: 8px;
+  flex: none;
+  background: var(--chip, var(--n4));
+  box-shadow: inset 0 0 0 1px rgba(30, 33, 36, 0.12);
+}
+.floor-slab:hover {
+  background: var(--n0);
+  color: var(--text);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow);
+}
+.floor-slab.on {
+  background: var(--n0);
+  border: 2px solid var(--tape);
+  color: var(--text);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(31, 111, 104, 0.18);
+}
+.floor-slab.roof {
+  clip-path: none;
+  border-radius: 10px;
+}
+.floor-slab.hidden-floor {
+  opacity: 0.5;
+  border-style: dashed;
+}
+.floor-all {
+  height: 30px;
+  padding: 0 8px;
+  justify-content: center;
+}
+.floor-all::before {
+  display: none;
+}
+.ground-line {
+  margin: 2px 0;
+  border-top-color: var(--n6);
+}
+
+/* ── Status bar ───────────────────────────────────────────────────────────── */
+.statusbar {
+  background: var(--n0);
+  border-top: 1px solid var(--n4);
+  color: var(--text-2);
+}
+
+/* ── Home (dashboard) ─────────────────────────────────────────────────────── */
+.dash {
+  grid-template-rows: var(--titlebar) minmax(0, 1fr);
+}
+.dash-links {
+  background: var(--n3);
+  border-radius: 14px;
+  padding: 4px;
+  align-self: center;
+  gap: 2px;
+}
+.dash-links button {
+  height: 44px;
+  border-radius: 10px;
+  color: var(--text-2);
+  font-weight: 550;
+  transition: background 0.15s var(--ease), color 0.15s var(--ease);
+}
+.dash-links button:hover {
+  background: color-mix(in srgb, var(--n0) 60%, transparent);
+}
+.dash-links button.on {
+  background: var(--n0);
+  box-shadow: var(--shadow-sm), 0 0 0 1px rgba(30, 33, 36, 0.04);
+}
+.dash-links button.on::after {
+  display: none;
+}
+.avatar-btn {
+  background: var(--n0);
+  border-color: var(--n4);
+}
+.dash-grid {
+  gap: 12px;
+}
+.dash-card,
+.dash-designs,
+.dash-tile {
+  border: 1px solid var(--n4);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+  background: var(--n0);
+}
+.dash-hero {
+  border: 1px solid var(--n4);
+  border-radius: var(--r-lg);
+  background: linear-gradient(180deg, #e6ece9 0%, #f2f1ed 60%, #e2e0d9 100%);
+  box-shadow: var(--shadow-sm);
+}
+.dash-hero-wait {
+  color: var(--text-2);
+}
+.hero-chip {
+  background: color-mix(in srgb, var(--n0) 88%, transparent);
+  color: var(--text);
+  border: 1px solid var(--n4);
+  border-radius: 8px;
+  font-weight: 600;
+}
+.hero-panel {
+  border-radius: var(--r-lg);
+  border-color: var(--n4);
+  background: color-mix(in srgb, var(--n0) 94%, transparent);
+}
+.dash-tile-img {
+  background-color: var(--n3);
+}
+.dash-tile:hover {
+  border-color: var(--tape-line);
+  box-shadow: var(--shadow-lift);
+}
+.dash-designs > header h3 {
+  font-size: var(--fs-15);
+  font-weight: 650;
+}
+.dash-design {
+  border-color: var(--n4);
+  border-radius: 14px;
+  background: var(--n0);
+  transition: transform 0.18s var(--ease-out), box-shadow 0.18s var(--ease), border-color 0.18s var(--ease);
+}
+.dash-design:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift);
+}
+.dash-design.on {
+  border-color: var(--tape);
+  box-shadow: 0 0 0 1px var(--tape), var(--shadow-lift);
+  transform: translateY(-2px);
+}
+.dash-design .img {
+  background-color: var(--n3);
+}
+.dash-design .letter {
+  border-radius: 7px;
+}
+.dash-empty {
+  border-radius: 14px;
+  border: 1px dashed var(--n5);
+  background: var(--n1);
+  color: var(--text-2);
+}
+.dash-video {
+  border-color: var(--n4);
+  background: linear-gradient(160deg, var(--chip-sage), var(--tape));
+}
+
+
+/* a full-view stage (3D, materials, walkthrough…) sits in its own mount panel */
+.workspace .stage:not(:has(> .pane)) {
+  border: 1px solid var(--n4);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+/* very narrow panes (plan beside 3D on a laptop): tighter controls, nothing spills */
+.pane-head {
+  overflow: hidden;
+}
+@container (max-width: 470px) {
+  .pane-head {
+    gap: 2px;
+    padding: 0 4px 0 6px;
+  }
+  .pane-head .icon-btn {
+    width: 28px;
+    height: 28px;
+  }
+  .pane-head .pane-select {
+    flex: none;
+    min-width: 0;
+    width: 112px;
+  }
+  .pane-head .seg button {
+    padding: 0 7px;
+  }
+  .pane-sep {
+    display: none;
+  }
+}
+@media (max-width: 1360px) {
+  .save-state {
+    font-size: 0;
+    gap: 0;
+  }
+}
+
+.rs-preparing {
+  white-space: nowrap;
+}
+@container (max-width: 420px) {
+  /* the mouse wheel zooms the plan; fit-to-view stays */
+  .pane-head .icon-btn[aria-label='Zoom out'],
+  .pane-head .icon-btn[aria-label='Zoom in'] {
+    display: none;
+  }
+}
+
+/* ── Review fixes (finish review round 1) ─────────────────────────────────── */
+
+/* one teal next step in the workspace title bar */
+.titlebar-cta {
+  flex: none;
+}
+@media (max-width: 1500px) {
+  .titlebar .brand-text {
+    display: none;
+  }
+}
+@media (max-width: 1366px) {
+  .titlebar-cta {
+    font-size: 0;
+    gap: 0;
+    padding: 0 9px;
+  }
+  .modes button {
+    min-width: 50px;
+    padding: 4px 5px 3px;
+  }
+  .project-pill .project-name {
+    width: 110px;
+  }
+}
+/* mode labels stay readable down to a 1280px window */
+@media (max-width: 1280px) {
+  .modes button span {
+    display: inline;
+    font-size: 11px;
+  }
+}
+@media (max-width: 1180px) {
+  .modes button span {
+    display: none;
+  }
+  .titlebar-cta {
+    font-size: 0;
+    gap: 0;
+    padding: 0 9px;
+  }
+}
+
+/* Home navigation grouped by journey */
+.dash-link-wrap {
+  display: contents;
+}
+.dash-link-sep {
+  width: 1px;
+  align-self: center;
+  height: 26px;
+  margin: 0 3px;
+  background: var(--n5);
+}
+@media (max-width: 1660px) {
+  .dash-links button {
+    min-width: 52px;
+    padding: 0 6px;
+  }
+}
+@media (max-width: 1360px) {
+  .dash-links button span {
+    display: inline;
+    font-size: 10.5px;
+  }
+  .dash-links button {
+    min-width: 46px;
+    padding: 0 4px;
+  }
+}
+@media (max-width: 1180px) {
+  .dash-links button span {
+    display: none;
+  }
+}
+.plan-hint {
+  display: block;
+  margin-top: 6px;
+  color: var(--text-2);
+  font-size: var(--fs-12);
+}
+
+/* the disclaimer sits under the drawing, never over it */
+.pane-foot {
+  flex: none;
+  padding: 7px 12px;
+  border-top: 1px solid var(--line-soft);
+  color: var(--text-3);
+  font-size: 11px;
+  line-height: 1.4;
+  background: var(--n1);
+}
+
+/* the inspector's house figures as an architect's area schedule */
+.stat-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.stat {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--line-soft);
+  border-radius: 0;
+  padding: 8px 0;
+}
+.stat:last-child {
+  border-bottom: none;
+}
+.stat .v {
+  font-size: var(--fs-13);
+  font-weight: 600;
+}
+.stat .k {
+  color: var(--text-2);
+  font-size: var(--fs-13);
+}
+
+/* one display step for pane and screen titles */
+.pane-title {
+  font-size: 18px;
+  letter-spacing: -0.015em;
+}
+.dash-designs > header h3 {
+  font-size: 17px;
+}
+.floor-overlay .floor-stack {
+  width: 128px;
+}
+
+/* Home finishes: names on two lines, never cut; the "applied to" bar is light */
+.fin-swatch .n {
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  font-size: 10.5px;
+  min-height: 2.3em;
+}
+.fin-swatch .img {
+  border-radius: 8px;
+}
+.fin-swatch.on {
+  border-color: var(--tape);
+  box-shadow: 0 0 0 1px var(--tape);
+}
+.fin-foot {
+  background: rgba(255, 255, 255, 0.95);
+  border-top: 1px solid var(--n4);
+  color: var(--text-2);
+}
+.fin-foot select.field {
+  background: var(--n0);
+  border-color: var(--n4);
+  color: var(--text);
+}
+.fin-foot .seg {
+  background: var(--n3);
+  border-color: transparent;
+}
+.fin-foot .seg button {
+  color: var(--text-2);
+}
+.fin-foot .seg button.on {
+  background: var(--n0);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+}
+@media (max-width: 1600px) {
+  .fin-foot .applied-label {
+    display: none;
+  }
+}
+.fin-foot b {
+  color: var(--text);
+}
+.fin-foot .btn {
+  background: var(--tape);
+  border-color: var(--tape);
+  color: var(--tape-ink);
+}
+.fin-foot .btn:hover {
+  background: var(--tape-hover);
+  border-color: var(--tape-hover);
+}
+.hero-chip.sel .link-btn {
+  color: var(--tape);
+}
+
+/* ── Review fixes (round 2) ───────────────────────────────────────────────── */
+
+/* the brand name stays in every title bar (the tagline is what goes) */
+@media (max-width: 1500px) {
+  .titlebar .brand-text {
+    display: flex;
+  }
+  .titlebar .brand-text small {
+    display: none;
+  }
+  .modes button {
+    min-width: 48px;
+    padding: 4px 4px 3px;
+  }
+}
+@media (max-width: 1366px) {
+  .dash-nav .brand-text {
+    display: flex;
+  }
+}
+
+/* floors as swatch chips in a wide plan header; the select in a narrow one */
+.floor-chips {
+  display: none;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--n3);
+}
+.floor-chip {
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  font-size: var(--fs-12);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.floor-chip::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--chip);
+  box-shadow: inset 0 0 0 1px rgba(30, 33, 36, 0.12);
+}
+.floor-chip:hover {
+  color: var(--text);
+}
+.floor-chip.on {
+  background: var(--n0);
+  color: var(--text);
+  box-shadow: var(--shadow-sm), 0 0 0 1px var(--tape-line);
+}
+@container (min-width: 560px) {
+  .floor-chips {
+    display: inline-flex;
+  }
+  .pane-head .floor-select {
+    display: none;
+  }
+}
+.pane-head .floor-select {
+  flex: none;
+  width: 116px;
+  min-width: 0;
+}
+@container (max-width: 420px) {
+  .pane-head .seg button {
+    padding: 0 6px;
+    font-size: 11.5px;
+  }
+}
+
+/* one visible display step: card and section headings above body text */
+.side-head,
+.dash-card > h3,
+.dash-card h3,
+.section-head h3,
+.dock-card h4 {
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+/* the applied-to picker gets the width; the surface word sits in its tab above */
+.fin-foot .applied-surface {
+  display: none;
+}
+.fin-foot select.field {
+  flex: 1 1 auto;
+}
+/* the tour tile's choices stay inside it */
+.dash-video .seg {
+  max-width: 100%;
+  flex-wrap: nowrap;
+}
+.dash-video .seg button {
+  padding: 0 8px;
+}
+.panel-title {
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+.dash-card > header h3 {
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}

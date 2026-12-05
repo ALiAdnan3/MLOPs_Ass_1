@@ -1,13 +1,14 @@
 /* ── Home Showcase (amendment A9): the house as a property brochure ────────── */
 
 .sc-screen {
-  --sc-paper: #0b1626;
-  --sc-panel: #102038;
-  --sc-line: rgba(140, 175, 220, 0.16);
-  --sc-ink: #f2f6fb;
-  --sc-ink-2: #a9bbd3;
-  --sc-ink-3: #7489a6;
-  --sc-accent: #4c8dff;
+  /* the brochure is a white sheet on the board (2026-12 redesign, light only) */
+  --sc-paper: var(--n0);
+  --sc-panel: var(--n1);
+  --sc-line: var(--n4);
+  --sc-ink: var(--n9);
+  --sc-ink-2: #565a57;
+  --sc-ink-3: var(--n7);
+  --sc-accent: var(--tape);
   height: 100vh;
   display: grid;
   grid-template-rows: var(--titlebar) minmax(0, 1fr);
@@ -40,7 +41,8 @@
   border-radius: 14px;
   overflow: hidden;
   border: 1px solid var(--sc-line);
-  box-shadow: 0 18px 50px rgba(3, 8, 18, 0.35);
+  box-shadow: var(--shadow);
+  border-radius: 20px;
 }
 
 /* header */
@@ -49,7 +51,8 @@
   align-items: center;
   gap: 14px;
   padding: 18px 22px;
-  background: linear-gradient(180deg, #0f1f36, var(--sc-paper));
+  background: var(--sc-paper);
+  border-bottom: 1px solid var(--sc-line);
 }
 .sc-logo {
   width: 46px;
@@ -57,8 +60,8 @@
   border-radius: 11px;
   display: grid;
   place-items: center;
-  background: rgba(76, 141, 255, 0.14);
-  color: #fff;
+  background: var(--tape-soft);
+  color: var(--sc-accent);
   flex: none;
 }
 .sc-logo svg {
@@ -81,9 +84,9 @@
   align-items: center;
   gap: 10px;
   padding: 9px 14px;
-  border: 1px solid rgba(76, 141, 255, 0.45);
-  border-radius: 10px;
-  background: rgba(16, 32, 56, 0.8);
+  border: 1px solid var(--sc-line);
+  border-radius: 12px;
+  background: var(--n1);
   flex: none;
 }
 .sc-plot svg {
@@ -105,7 +108,7 @@
   aspect-ratio: 1680 / 760;
   padding: 0;
   border: 0;
-  background: #0d1a2c;
+  background: var(--n3);
   position: relative;
   cursor: zoom-in;
 }
@@ -129,8 +132,9 @@
   top: 10px;
   padding: 3px 8px;
   border-radius: 5px;
-  background: rgba(8, 16, 29, 0.78);
-  color: #cfe0ff;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--sc-ink);
+  border: 1px solid var(--n4);
   font-size: 10.5px;
   font-weight: 600;
 }
@@ -202,15 +206,16 @@
   color: var(--sc-ink-2);
 }
 .sc-brochure .seg {
-  background: rgba(255, 255, 255, 0.05);
-  border-color: var(--sc-line);
+  background: var(--n3);
+  border-color: transparent;
 }
 .sc-brochure .seg button {
   color: var(--sc-ink-2);
 }
 .sc-brochure .seg button.on {
-  background: var(--sc-accent);
-  color: #fff;
+  background: var(--n0);
+  color: var(--sc-ink);
+  box-shadow: var(--shadow-sm);
 }
 .sc-brochure .side-check {
   color: var(--sc-ink-2);
@@ -241,7 +246,7 @@
 }
 .sc-chips button:hover {
   color: var(--sc-ink);
-  border-color: rgba(76, 141, 255, 0.5);
+  border-color: var(--tape-line);
 }
 .sc-chips button.on {
   background: var(--sc-accent);
@@ -261,9 +266,9 @@
   flex-direction: column;
   padding: 0;
   border: 1px solid var(--sc-line);
-  border-radius: 10px;
+  border-radius: 14px;
   overflow: hidden;
-  background: var(--sc-panel);
+  background: var(--sc-paper);
   color: var(--sc-ink);
   font: inherit;
   text-align: left;
@@ -271,8 +276,9 @@
   transition: border-color 0.15s, transform 0.15s;
 }
 .sc-card:hover {
-  border-color: rgba(76, 141, 255, 0.6);
-  transform: translateY(-1px);
+  border-color: var(--tape-line);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift);
 }
 .sc-card:focus-visible,
 .sc-hero:focus-visible {
@@ -282,7 +288,7 @@
 .sc-card .img {
   position: relative;
   aspect-ratio: 16 / 10;
-  background: #0d1a2c;
+  background: var(--n3);
 }
 .sc-card .cap {
   padding: 8px 10px 10px;
@@ -331,8 +337,8 @@
   z-index: 800;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto auto auto;
-  background: #050b16;
-  color: #eef3fa;
+  background: var(--n2);
+  color: var(--text);
 }
 /* the window controls sit over the top-right corner in the desktop app */
 .sc-viewer > header {
@@ -355,22 +361,27 @@
   font-size: 15px;
 }
 .sc-viewer > header small {
-  color: #9fb2cc;
+  color: var(--text-2);
   font-size: 11.5px;
 }
+.sc-viewer > header {
+  background: var(--n0);
+  border-bottom: 1px solid var(--n4);
+}
 .sc-viewer .icon-btn {
-  color: #cfdbec;
+  color: var(--text-2);
 }
 .sc-viewer .seg {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.14);
+  background: var(--n3);
+  border-color: transparent;
 }
 .sc-viewer .seg button {
-  color: #b9c8dc;
+  color: var(--text-2);
 }
 .sc-viewer .seg button.on {
-  background: var(--tape);
-  color: #fff;
+  background: var(--n0);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
 }
 .sc-stage {
   position: relative;
@@ -384,8 +395,8 @@
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
-  border-radius: 8px;
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+  border-radius: 14px;
+  box-shadow: var(--shadow-float);
 }
 .sc-live {
   width: 100%;
@@ -407,9 +418,10 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(16, 28, 48, 0.8);
-  color: #fff;
+  border: 1px solid var(--n4);
+  background: var(--n0);
+  color: var(--text);
+  box-shadow: var(--shadow);
   display: grid;
   place-items: center;
   cursor: pointer;
@@ -417,6 +429,8 @@
 }
 .sc-nav:hover {
   background: var(--tape);
+  border-color: var(--tape);
+  color: var(--tape-ink);
 }
 .sc-nav.prev {
   left: 12px;
@@ -435,36 +449,37 @@
   gap: 4px;
   padding: 12px 18px;
   border-radius: 10px;
-  background: rgba(10, 20, 36, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid var(--n4);
+  box-shadow: var(--shadow);
   font-size: 13px;
 }
 .sc-working small {
-  color: #9fb2cc;
+  color: var(--text-2);
   font-size: 11px;
 }
 .sc-error {
   margin: 0 16px;
   padding: 9px 12px;
   border-radius: 8px;
-  background: rgba(229, 72, 77, 0.14);
-  border: 1px solid rgba(229, 72, 77, 0.45);
+  background: var(--danger-soft);
+  border: 1px solid color-mix(in srgb, var(--danger) 35%, var(--n4));
   font-size: 12.5px;
 }
 .sc-error .link-btn {
   margin: 0 0 0 10px;
 }
 .sc-viewer > footer .btn.ghost {
-  color: #d5e0ef;
+  color: var(--text-2);
 }
 .sc-count {
   font-size: 12px;
-  color: #8ea2bf;
+  color: var(--text-3);
 }
 .sc-ai-note {
   margin: 0;
   padding: 0 16px 10px;
-  color: #8ea2bf;
+  color: var(--text-3);
   font-size: 11px;
 }
 
@@ -488,8 +503,8 @@
   padding: 10px 12px;
   margin-bottom: 12px;
   border-radius: 10px;
-  border: 1px solid rgba(76, 141, 255, 0.45);
-  background: rgba(76, 141, 255, 0.1);
+  border: 1px solid var(--tape-line);
+  background: var(--tape-soft);
   font-size: 12.5px;
   color: var(--sc-ink);
 }
@@ -501,7 +516,7 @@
   width: 160px;
   height: 6px;
   border-radius: 3px;
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--n4);
   overflow: hidden;
   flex: none;
 }
@@ -531,7 +546,8 @@
   gap: 8px;
   padding: 6px 12px;
   border-radius: 8px;
-  background: rgba(8, 16, 29, 0.8);
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--n4);
   font-size: 12px;
-  color: #cfdbec;
+  color: var(--text);
 }

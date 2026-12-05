@@ -1,0 +1,673 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T00:00:00Z",
+  "title": "Design System: HomeForge AI",
+  "extensions": {
+    "colorMeta": {
+      "n0": {
+        "role": "neutral",
+        "displayName": "Mount White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#1e2124",
+          "#3f4341",
+          "#6b6f6c",
+          "#a29f98",
+          "#cfccc5",
+          "#e4e2dd",
+          "#f0eeea",
+          "#ffffff"
+        ]
+      },
+      "n1": {
+        "role": "neutral",
+        "displayName": "Sheet",
+        "canonical": "#faf9f7",
+        "tonalRamp": [
+          "#1e2124",
+          "#3f4341",
+          "#6b6f6c",
+          "#a29f98",
+          "#cfccc5",
+          "#e4e2dd",
+          "#f0eeea",
+          "#faf9f7"
+        ]
+      },
+      "n2": {
+        "role": "neutral",
+        "displayName": "Board",
+        "canonical": "#f6f5f2",
+        "tonalRamp": [
+          "#1e2124",
+          "#3f4341",
+          "#6b6f6c",
+          "#a29f98",
+          "#cfccc5",
+          "#e4e2dd",
+          "#f0eeea",
+          "#f6f5f2"
+        ]
+      },
+      "n3": {
+        "role": "neutral",
+        "displayName": "Recess",
+        "canonical": "#f0eeea",
+        "tonalRamp": [
+          "#1e2124",
+          "#3f4341",
+          "#6b6f6c",
+          "#a29f98",
+          "#cfccc5",
+          "#e4e2dd",
+          "#f0eeea",
+          "#faf9f7"
+        ]
+      },
+      "n4": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#e4e2dd",
+        "tonalRamp": [
+          "#1e2124",
+          "#3f4341",
+          "#6b6f6c",
+          "#a29f98",
+          "#cfccc5",
+          "#e4e2dd",
+          "#f0eeea",
+          "#faf9f7"
+        ]
+      },
+      "n5": {
+        "role": "neutral",
+        "displayName": "Stone",
+        "canonical": "#cfccc5",
+        "tonalRamp": [
+          "#1e2124",
+          "#3f4341",
+          "#6b6f6c",
+          "#a29f98",
+          "#cfccc5",
+          "#e4e2dd",
+          "#f0eeea",
+          "#faf9f7"
+        ]
+      },
+      "n6": {
+        "role": "neutral",
+        "displayName": "Pumice",
+        "canonical": "#a29f98",
+        "tonalRamp": [
+          "#1e2124",
+          "#3f4341",
+          "#6b6f6c",
+          "#a29f98",
+          "#cfccc5",
+          "#e4e2dd",
+          "#f0eeea",
+          "#faf9f7"
+        ]
+      },
+      "n7": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "#6b6f6c",
+        "tonalRamp": [
+          "#1e2124",
+          "#3f4341",
+          "#6b6f6c",
+          "#a29f98",
+          "#cfccc5",
+          "#e4e2dd",
+          "#f0eeea",
+          "#faf9f7"
+        ]
+      },
+      "n8": {
+        "role": "neutral",
+        "displayName": "Slate Ink",
+        "canonical": "#3f4341",
+        "tonalRamp": [
+          "#1e2124",
+          "#3f4341",
+          "#6b6f6c",
+          "#a29f98",
+          "#cfccc5",
+          "#e4e2dd",
+          "#f0eeea",
+          "#faf9f7"
+        ]
+      },
+      "n9": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1e2124",
+        "tonalRamp": [
+          "#1e2124",
+          "#3f4341",
+          "#6b6f6c",
+          "#a29f98",
+          "#cfccc5",
+          "#e4e2dd",
+          "#f0eeea",
+          "#faf9f7"
+        ]
+      },
+      "ink-secondary": {
+        "role": "neutral",
+        "displayName": "Ink Secondary",
+        "canonical": "#565a57",
+        "tonalRamp": [
+          "#1e2124",
+          "#3f4341",
+          "#565a57",
+          "#6b6f6c",
+          "#a29f98",
+          "#cfccc5",
+          "#e4e2dd",
+          "#faf9f7"
+        ]
+      },
+      "hairline-soft": {
+        "role": "neutral",
+        "displayName": "Soft Hairline",
+        "canonical": "#ecebe7",
+        "tonalRamp": [
+          "#1e2124",
+          "#3f4341",
+          "#6b6f6c",
+          "#a29f98",
+          "#cfccc5",
+          "#e4e2dd",
+          "#ecebe7",
+          "#faf9f7"
+        ]
+      },
+      "tape": {
+        "role": "primary",
+        "displayName": "Verdigris",
+        "canonical": "#1f6f68",
+        "tonalRamp": [
+          "#0d2f2c",
+          "#144a45",
+          "#1f6f68",
+          "#3c8780",
+          "#65a39d",
+          "#94c1bc",
+          "#c4ddda",
+          "#e9f3f2"
+        ]
+      },
+      "tape-hover": {
+        "role": "primary",
+        "displayName": "Deep Verdigris",
+        "canonical": "#195c56",
+        "tonalRamp": [
+          "#0d2f2c",
+          "#144a45",
+          "#195c56",
+          "#1f6f68",
+          "#65a39d",
+          "#94c1bc",
+          "#c4ddda",
+          "#e9f3f2"
+        ]
+      },
+      "tape-soft": {
+        "role": "primary",
+        "displayName": "Verdigris Wash",
+        "canonical": "rgba(31, 111, 104, 0.1)"
+      },
+      "tape-line": {
+        "role": "primary",
+        "displayName": "Verdigris Edge",
+        "canonical": "rgba(31, 111, 104, 0.35)"
+      },
+      "chalk": {
+        "role": "secondary",
+        "displayName": "Chalk Blue",
+        "canonical": "#2b7aa8",
+        "tonalRamp": [
+          "#0f2c3d",
+          "#1a4a66",
+          "#2b7aa8",
+          "#4e93bd",
+          "#7aaed0",
+          "#a8cae2",
+          "#d3e5f1",
+          "#eef5fa"
+        ]
+      },
+      "chip-walnut": {
+        "role": "tertiary",
+        "displayName": "Walnut",
+        "canonical": "#5b3a29",
+        "tonalRamp": [
+          "#26170f",
+          "#3f281b",
+          "#5b3a29",
+          "#7d5741",
+          "#a07e69",
+          "#c2a897",
+          "#e0d1c7",
+          "#f4ede8"
+        ]
+      },
+      "chip-sage": {
+        "role": "tertiary",
+        "displayName": "Sage",
+        "canonical": "#7e9a86",
+        "tonalRamp": [
+          "#26302a",
+          "#3f4f44",
+          "#5d7465",
+          "#7e9a86",
+          "#9db3a4",
+          "#bdcbc1",
+          "#dce5df",
+          "#f1f5f2"
+        ]
+      },
+      "chip-brass": {
+        "role": "tertiary",
+        "displayName": "Brass",
+        "canonical": "#b8913a",
+        "tonalRamp": [
+          "#3a2c0f",
+          "#5e4818",
+          "#8a6b26",
+          "#b8913a",
+          "#cdae67",
+          "#dfc999",
+          "#efe2c8",
+          "#f9f4ea"
+        ]
+      },
+      "chip-slate": {
+        "role": "tertiary",
+        "displayName": "Slate",
+        "canonical": "#4d5a63",
+        "tonalRamp": [
+          "#1b2024",
+          "#333c42",
+          "#4d5a63",
+          "#697780",
+          "#8d999f",
+          "#b3bcc0",
+          "#d8dddf",
+          "#f1f3f4"
+        ]
+      },
+      "danger": {
+        "role": "state",
+        "displayName": "Brick",
+        "canonical": "#b4412c",
+        "tonalRamp": [
+          "#3d150e",
+          "#6b2619",
+          "#b4412c",
+          "#c9654f",
+          "#d98d7c",
+          "#e8b5aa",
+          "#f4dad4",
+          "#fbf1ef"
+        ]
+      },
+      "warn": {
+        "role": "state",
+        "displayName": "Ochre",
+        "canonical": "#9a6400",
+        "tonalRamp": [
+          "#332100",
+          "#5c3c00",
+          "#9a6400",
+          "#b9833a",
+          "#cea36c",
+          "#e0c39d",
+          "#f0e2cf",
+          "#faf5ee"
+        ]
+      },
+      "ok": {
+        "role": "state",
+        "displayName": "Field Green",
+        "canonical": "#2f7d4f",
+        "tonalRamp": [
+          "#0f2b1b",
+          "#1c4b2f",
+          "#2f7d4f",
+          "#4e9669",
+          "#78b18d",
+          "#a5cbb2",
+          "#d1e5d8",
+          "#eff6f1"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The Home screen title only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Wizard step titles, presentation slide titles, the showcase house name (at 700)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Pane titles, panel titles, the modal heading (20px)."
+      },
+      "section": {
+        "displayName": "Section",
+        "purpose": "Card, sidebar and dock headings; the brand name in the title bar at 700."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All running text, inspector rows and values, menu items."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Button text (550; 600 on primary), segmented options, floor chips, small buttons."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "The pane foot and disclaimer (11px), status text, compact mode labels."
+      }
+    },
+    "shadows": [
+      {
+        "name": "rest",
+        "value": "0 1px 2px rgba(30, 33, 36, 0.06)",
+        "purpose": "Mount panels, cards, secondary buttons, the on face of a segmented control."
+      },
+      {
+        "name": "step",
+        "value": "0 2px 8px rgba(30, 33, 36, 0.06), 0 1px 2px rgba(30, 33, 36, 0.05)",
+        "purpose": "Hovered buttons and floor tiles, tooltips, the showcase sheet."
+      },
+      {
+        "name": "lift",
+        "value": "0 8px 20px rgba(30, 33, 36, 0.1), 0 2px 4px rgba(30, 33, 36, 0.06)",
+        "purpose": "A hovered or chosen chip: swatches, design and project cards, Home tiles."
+      },
+      {
+        "name": "float",
+        "value": "0 18px 40px rgba(30, 33, 36, 0.14), 0 2px 6px rgba(30, 33, 36, 0.06)",
+        "purpose": "Menus, popovers and floating overlays."
+      },
+      {
+        "name": "verdigris-glow",
+        "value": "0 6px 16px rgba(31, 111, 104, 0.18)",
+        "purpose": "The chosen floor tile."
+      },
+      {
+        "name": "primary-rest",
+        "value": "0 1px 2px rgba(31, 111, 104, 0.25)",
+        "purpose": "Primary button at rest."
+      },
+      {
+        "name": "primary-hover",
+        "value": "0 4px 12px rgba(31, 111, 104, 0.28)",
+        "purpose": "Primary button on hover."
+      },
+      {
+        "name": "segment-on",
+        "value": "0 1px 2px rgba(30, 33, 36, 0.06), 0 0 0 1px rgba(30, 33, 36, 0.04)",
+        "purpose": "The chosen option in a segmented control or the mode switch."
+      },
+      {
+        "name": "field-focus",
+        "value": "0 0 0 3px rgba(31, 111, 104, 0.1)",
+        "purpose": "Halo around a focused field, with a teal border."
+      },
+      {
+        "name": "focus-outline",
+        "value": "outline: 2px solid #1f6f68; outline-offset: 2px",
+        "purpose": "Keyboard focus on every interactive element."
+      },
+      {
+        "name": "swatch-ring",
+        "value": "inset 0 0 0 1px rgba(30, 33, 36, 0.12)",
+        "purpose": "Holds the edge of pale material swatches on white."
+      },
+      {
+        "name": "scrim",
+        "value": "rgba(30, 33, 36, 0.32)",
+        "purpose": "Behind modals."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.2, 0.7, 0.2, 1)",
+        "purpose": "Colour, border and shadow state changes (0.15s)."
+      },
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Physical movement: button step-up and press, chip lift."
+      },
+      {
+        "name": "state-duration",
+        "value": "0.15s",
+        "purpose": "Hover and press on buttons, fields, tabs and segmented options."
+      },
+      {
+        "name": "chip-lift",
+        "value": "translateY(-2px) over 0.18s",
+        "purpose": "Chips lifting on hover and staying lifted when chosen."
+      },
+      {
+        "name": "button-step",
+        "value": "translateY(-1px) on hover; scale(0.98) on active",
+        "purpose": "Buttons step up and press."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "steps(1); transitions and animations 0.01ms",
+        "purpose": "prefers-reduced-motion collapses all motion to an instant step."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "nav-compact",
+        "value": "1660px",
+        "purpose": "Home nav buttons narrow."
+      },
+      {
+        "name": "finish-compact",
+        "value": "1600px",
+        "purpose": "Finishes footer drops its applied label."
+      },
+      {
+        "name": "brand-compact",
+        "value": "1500px",
+        "purpose": "Title bar drops the tagline, keeps the brand name."
+      },
+      {
+        "name": "cta-icon",
+        "value": "1366px",
+        "purpose": "The title bar primary action collapses to its icon."
+      },
+      {
+        "name": "nav-small-labels",
+        "value": "1360px",
+        "purpose": "Home nav labels shrink; save state shows its dot only."
+      },
+      {
+        "name": "mode-small-labels",
+        "value": "1280px",
+        "purpose": "Mode labels shrink to 11px."
+      },
+      {
+        "name": "icons-only",
+        "value": "1180px",
+        "purpose": "Mode and nav labels hide."
+      },
+      {
+        "name": "pane-no-title",
+        "value": "container max-width 600px",
+        "purpose": "A narrow pane drops its title."
+      },
+      {
+        "name": "pane-floor-chips",
+        "value": "container min-width 560px",
+        "purpose": "Floors show as swatch chips; below, as a select."
+      },
+      {
+        "name": "pane-tight",
+        "value": "container max-width 470px",
+        "purpose": "Pane head controls tighten."
+      },
+      {
+        "name": "pane-no-zoom",
+        "value": "container max-width 420px",
+        "purpose": "Zoom buttons yield to the mouse wheel."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one teal action per surface: Share pictures, Done, Change Material.",
+      "html": "<button class=\"ds-btn ds-btn-primary\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/><path d=\"m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21\"/></svg>Share pictures</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px; border-radius: 10px; font-family: 'Hanken Grotesk', 'Segoe UI', system-ui, sans-serif; font-size: 13.5px; cursor: pointer; transition: background 0.15s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.15s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.15s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.15s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-primary { background: #1f6f68; border: 1px solid #1f6f68; color: #ffffff; font-weight: 600; box-shadow: 0 1px 2px rgba(31, 111, 104, 0.25); } .ds-btn-primary:hover { background: #195c56; border-color: #195c56; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(31, 111, 104, 0.28); } .ds-btn-primary:active { transform: scale(0.98); } .ds-btn-primary:focus-visible { outline: 2px solid #1f6f68; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "A white card button that steps up when you reach for it.",
+      "html": "<button class=\"ds-btn2\">Walk through</button>",
+      "css": ".ds-btn2 { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px; border-radius: 10px; border: 1px solid #e4e2dd; background: #ffffff; color: #1e2124; font-family: 'Hanken Grotesk', 'Segoe UI', system-ui, sans-serif; font-size: 13.5px; font-weight: 550; cursor: pointer; box-shadow: 0 1px 2px rgba(30, 33, 36, 0.06); transition: background 0.15s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.15s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.15s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.15s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn2:hover { background: #faf9f7; border-color: #cfccc5; transform: translateY(-1px); box-shadow: 0 2px 8px rgba(30, 33, 36, 0.06), 0 1px 2px rgba(30, 33, 36, 0.05); } .ds-btn2:active { transform: scale(0.98); box-shadow: 0 1px 2px rgba(30, 33, 36, 0.06); } .ds-btn2:focus-visible { outline: 2px solid #1f6f68; outline-offset: 2px; }"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "A white 34px field; focus turns the border teal with a verdigris halo.",
+      "html": "<label class=\"ds-field-row\"><span>Floor height</span><input class=\"ds-field\" value=\"11' 0&quot;\" /></label>",
+      "css": ".ds-field-row { display: flex; align-items: center; gap: 16px; font-family: 'Hanken Grotesk', 'Segoe UI', system-ui, sans-serif; font-size: 13.5px; color: #565a57; } .ds-field { height: 34px; width: 180px; padding: 0 10px; border-radius: 10px; border: 1px solid #e4e2dd; background: #ffffff; color: #1e2124; font: inherit; text-align: right; outline: none; transition: border-color 0.15s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.15s cubic-bezier(0.2, 0.7, 0.2, 1); } .ds-field:hover { border-color: #cfccc5; } .ds-field:focus { border-color: #1f6f68; box-shadow: 0 0 0 3px rgba(31, 111, 104, 0.1); } .ds-field::placeholder { color: #a29f98; }"
+    },
+    {
+      "name": "Mode Switch",
+      "kind": "nav",
+      "refersTo": "segmented-on",
+      "description": "The title bar's mode switch: one recessed track, the active mode a white face with a teal icon.",
+      "html": "<nav class=\"ds-modes\"><button class=\"on\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z\"/><path d=\"M9 3v15M15 6v15\"/></svg><span>Plan</span></button><button><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z\"/></svg><span>Sketch</span></button><button><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7z\"/><path d=\"M3.3 7 12 12l8.7-5M12 22V12\"/></svg><span>3D</span></button></nav>",
+      "css": ".ds-modes { display: inline-flex; gap: 2px; padding: 4px; border-radius: 14px; background: #f0eeea; font-family: 'Hanken Grotesk', 'Segoe UI', system-ui, sans-serif; } .ds-modes button { height: 44px; min-width: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 4px 10px 3px; border: 1px solid transparent; border-radius: 10px; background: transparent; color: #565a57; font: inherit; font-size: 12.5px; font-weight: 550; cursor: pointer; transition: background 0.15s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.15s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.15s cubic-bezier(0.2, 0.7, 0.2, 1); } .ds-modes button:hover { background: rgba(255, 255, 255, 0.6); color: #1e2124; } .ds-modes button.on { background: #ffffff; color: #1e2124; box-shadow: 0 1px 2px rgba(30, 33, 36, 0.06), 0 0 0 1px rgba(30, 33, 36, 0.04); } .ds-modes button.on svg { color: #1f6f68; } .ds-modes button:focus-visible { outline: 2px solid #1f6f68; outline-offset: 2px; }"
+    },
+    {
+      "name": "Floor Chips",
+      "kind": "chip",
+      "refersTo": "floor-chip-on",
+      "description": "Floors as swatch chips in a wide plan header; each leads with its material swatch, the chosen one a white face with a teal ring.",
+      "html": "<div class=\"ds-floor-chips\" role=\"radiogroup\"><button class=\"ds-floor-chip\" style=\"--chip:#5b3a29\">Basement</button><button class=\"ds-floor-chip on\" style=\"--chip:#1f6f68\">Ground</button><button class=\"ds-floor-chip\" style=\"--chip:#b8913a\">First</button><button class=\"ds-floor-chip\" style=\"--chip:#4d5a63\">Roof</button></div>",
+      "css": ".ds-floor-chips { display: inline-flex; gap: 4px; padding: 3px; border-radius: 12px; background: #f0eeea; } .ds-floor-chip { height: 28px; display: inline-flex; align-items: center; gap: 7px; padding: 0 10px; border: 0; border-radius: 9px; background: transparent; color: #565a57; font-family: 'Hanken Grotesk', 'Segoe UI', system-ui, sans-serif; font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: background 0.15s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.15s cubic-bezier(0.2, 0.7, 0.2, 1); } .ds-floor-chip::before { content: ''; width: 10px; height: 10px; border-radius: 3px; background: var(--chip); box-shadow: inset 0 0 0 1px rgba(30, 33, 36, 0.12); } .ds-floor-chip:hover { color: #1e2124; } .ds-floor-chip.on { background: #ffffff; color: #1e2124; box-shadow: 0 1px 2px rgba(30, 33, 36, 0.06), 0 0 0 1px rgba(31, 111, 104, 0.35); } .ds-floor-chip:focus-visible { outline: 2px solid #1f6f68; outline-offset: 2px; }"
+    },
+    {
+      "name": "Floor Stack Tile",
+      "kind": "chip",
+      "refersTo": "floor-chip",
+      "description": "The 3D-mode floor stack: sample tiles led by a swatch; the chosen tile lifts 2px with a 2px teal border and a verdigris glow.",
+      "html": "<div class=\"ds-floor-stack\"><button class=\"ds-slab\" style=\"--chip:#b8913a\">First</button><button class=\"ds-slab on\" style=\"--chip:#1f6f68\">Ground</button><button class=\"ds-slab hidden\" style=\"--chip:#5b3a29\">Basement</button></div>",
+      "css": ".ds-floor-stack { display: flex; flex-direction: column; gap: 6px; width: 128px; padding: 2px; } .ds-slab { height: 36px; display: flex; align-items: center; padding: 0 6px 0 10px; border: 1px solid #e4e2dd; border-radius: 10px; background: #ffffff; color: #565a57; font-family: 'Hanken Grotesk', 'Segoe UI', system-ui, sans-serif; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.18s cubic-bezier(0.2, 0.7, 0.2, 1); } .ds-slab::before { content: ''; width: 12px; height: 12px; margin-right: 8px; border-radius: 4px; flex: none; background: var(--chip); box-shadow: inset 0 0 0 1px rgba(30, 33, 36, 0.12); } .ds-slab:hover { color: #1e2124; transform: translateY(-1px); box-shadow: 0 2px 8px rgba(30, 33, 36, 0.06), 0 1px 2px rgba(30, 33, 36, 0.05); } .ds-slab.on { border: 2px solid #1f6f68; color: #1e2124; transform: translateY(-2px); box-shadow: 0 6px 16px rgba(31, 111, 104, 0.18); } .ds-slab.hidden { opacity: 0.5; border-style: dashed; } .ds-slab:focus-visible { outline: 2px solid #1f6f68; outline-offset: 2px; }"
+    },
+    {
+      "name": "Material Swatch Chip",
+      "kind": "chip",
+      "refersTo": "floor-chip-on",
+      "description": "The signature chip: a material swatch that lifts 2px on hover and stays lifted with a teal edge when chosen.",
+      "html": "<div class=\"ds-swatches\"><button class=\"ds-swatch on\"><span class=\"img\" style=\"background:#eceae6\"></span><span class=\"n\">White Marble</span></button><button class=\"ds-swatch\"><span class=\"img\" style=\"background:#d9cfc0\"></span><span class=\"n\">Beige Marble</span></button><button class=\"ds-swatch\"><span class=\"img\" style=\"background:#5b3a29\"></span><span class=\"n\">Walnut</span></button></div>",
+      "css": ".ds-swatches { display: flex; gap: 10px; font-family: 'Hanken Grotesk', 'Segoe UI', system-ui, sans-serif; } .ds-swatch { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 76px; padding: 0; border: 0; background: transparent; color: #565a57; font: inherit; font-size: 11.5px; cursor: pointer; } .ds-swatch .img { width: 68px; height: 68px; border-radius: 10px; border: 1px solid transparent; box-shadow: 0 0 0 1px #e4e2dd; transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.18s cubic-bezier(0.2, 0.7, 0.2, 1); } .ds-swatch:hover .img { transform: translateY(-2px); box-shadow: 0 0 0 1px #cfccc5, 0 8px 20px rgba(30, 33, 36, 0.1), 0 2px 4px rgba(30, 33, 36, 0.06); } .ds-swatch.on .img { border-color: #1f6f68; transform: translateY(-2px); box-shadow: 0 0 0 1px #1f6f68, 0 8px 20px rgba(30, 33, 36, 0.1), 0 2px 4px rgba(30, 33, 36, 0.06); } .ds-swatch.on .n { color: #1e2124; } .ds-swatch:focus-visible { outline: 2px solid #1f6f68; outline-offset: 2px; border-radius: 10px; }"
+    },
+    {
+      "name": "Mount Panel with Area Schedule",
+      "kind": "card",
+      "refersTo": "mount-panel",
+      "description": "A white mount panel on the board; the inspector's figures read as an architect's area schedule.",
+      "html": "<div class=\"ds-board\"><section class=\"ds-panel\"><h3>House</h3><div class=\"ds-stat\"><span class=\"k\">Covered area</span><span class=\"v\">2,775 ft&sup2;</span></div><div class=\"ds-stat\"><span class=\"k\">Total floor area</span><span class=\"v\">4,850 ft&sup2;</span></div><div class=\"ds-stat\"><span class=\"k\">Bedrooms</span><span class=\"v\">5</span></div><div class=\"ds-stat\"><span class=\"k\">Parking</span><span class=\"v\">2 cars</span></div></section></div>",
+      "css": ".ds-board { background: #f6f5f2; padding: 12px; font-family: 'Hanken Grotesk', 'Segoe UI', system-ui, sans-serif; } .ds-panel { max-width: 300px; background: #ffffff; border: 1px solid #e4e2dd; border-radius: 16px; box-shadow: 0 1px 2px rgba(30, 33, 36, 0.06); padding: 14px; } .ds-panel h3 { margin: 0 0 4px; font-size: 16px; font-weight: 650; letter-spacing: -0.01em; color: #1e2124; } .ds-stat { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 8px 0; border-bottom: 1px solid #ecebe7; font-size: 13.5px; } .ds-stat:last-child { border-bottom: none; } .ds-stat .k { color: #565a57; } .ds-stat .v { color: #1e2124; font-weight: 600; }"
+    },
+    {
+      "name": "Tool List",
+      "kind": "nav",
+      "refersTo": "tool-on",
+      "description": "Sidebar tools: 34px rows, n3 on hover, the active tool a full verdigris fill.",
+      "html": "<div class=\"ds-tools\"><button class=\"ds-tool on\"><span>Select / move</span><kbd>M</kbd></button><button class=\"ds-tool\"><span>Wall</span><kbd>W</kbd></button><button class=\"ds-tool\"><span>Draw room</span><kbd></kbd></button></div>",
+      "css": ".ds-tools { display: flex; flex-direction: column; gap: 0; width: 180px; padding: 8px; background: #ffffff; border: 1px solid #e4e2dd; border-radius: 16px; font-family: 'Hanken Grotesk', 'Segoe UI', system-ui, sans-serif; } .ds-tool { height: 34px; display: flex; align-items: center; justify-content: space-between; padding: 0 10px; border: 0; border-radius: 10px; background: transparent; color: #1e2124; font: inherit; font-size: 13.5px; cursor: pointer; transition: background 0.15s cubic-bezier(0.2, 0.7, 0.2, 1); } .ds-tool kbd { font: inherit; font-size: 11.5px; color: #6b6f6c; } .ds-tool:hover { background: #f0eeea; } .ds-tool.on { background: #1f6f68; color: #ffffff; font-weight: 600; } .ds-tool.on kbd { color: #ffffff; } .ds-tool:focus-visible { outline: 2px solid #1f6f68; outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Sample Board",
+    "overview": "The house is designed on an architect's finish sample board. The ground is board-white card stock; every working area is a white mount panel pinned to it with a hairline edge and a whisper of shadow; everything you can pick (a floor, a finish, a design option, a tool) is a physical chip that lifts off the board and takes a verdigris edge when it is chosen. Ink carries the words, one tonal ramp carries the hierarchy, and a single teal says \"you can act here\" or \"this is the one\".\n\nDensity is professional but calm: 12px gutters between panels, 34px controls, a 60px white title bar and a 32px status strip, so the plan and the 3D house get almost all of the screen. The interface recedes so the house is the hero; the 2D plan stays ink on paper and the 3D view sits in its own panel. The world refuses the grey CAD cockpit and the SaaS dashboard of identical cards. It is light only, by product rule: there is no dark theme, and the dark theme selector resolves to the same light values.\n\nMotion is small and physical: buttons step up 1px on hover and press to 0.98 on click; chips lift 2px over 0.18s on a soft ease-out. Reduced motion collapses every transition to an instant step.",
+    "keyCharacteristics": [
+      "Board-white ground (n2) under white mount panels (n0) with 1px n4 hairlines and 16px corners.",
+      "One ten-step neutral ramp (n0 to n9) for every surface, line and text tone.",
+      "One action colour, verdigris teal, only on what can be done or what is selected.",
+      "The chip as the signature: pickable things lift 2px and take a teal edge when chosen.",
+      "Material swatch colours (walnut, sage, brass, slate) code floors and materials, never chrome.",
+      "Hanken Grotesk alone, self-hosted, with hierarchy from weight (450 / 550 / 650) and a short size ramp."
+    ],
+    "rules": [
+      {
+        "name": "The Verdigris Only Acts Rule",
+        "body": "Teal marks only what can be done or what is selected: a primary action, the active tool or tab, a focus ring, a chosen chip's edge. If nothing happens when you click it and it is not the current choice, it is not teal.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Ramp Rule",
+        "body": "Every neutral is a step of n0 to n9. Reach for the ramp before inventing a grey; the two in-between text and divider tones (ink-secondary, hairline-soft) are the only sanctioned exceptions.",
+        "section": "colors"
+      },
+      {
+        "name": "The Material Code Rule",
+        "body": "Swatch colours code materials and floors and nothing else. They never fill a button, a panel or a heading. The ground floor's verdigris swatch is the one place teal appears as a material, because the ground floor is the default working floor.",
+        "section": "colors"
+      },
+      {
+        "name": "The Weight Not Colour Rule",
+        "body": "Step up hierarchy with weight (450 body, 550 controls, 650 headings) and the size ramp. Values in an area schedule are 600 ink; their keys are 450 secondary ink. Teal is never a typographic emphasis.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "Every label, tab, heading and button is in sentence case. There are no uppercase eyebrows or tracked-out kickers anywhere in the system.",
+        "section": "typography"
+      },
+      {
+        "name": "The House Is the Hero Rule",
+        "body": "The plan and the 3D view get the space. Pickers, the dock and the disclaimer sit around the drawing, never on it: the disclaimer lives in a pane foot under the plan, and floors live in the pane header.",
+        "section": "layout"
+      },
+      {
+        "name": "The Lift Means Chosen Rule",
+        "body": "Nothing floats at rest. Buttons step up 1px on hover; a chip lifts 2px on hover and stays lifted, with a teal edge, once chosen. If it is lifted and teal-edged, it is the current choice.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** set every surface on the board (n2) as a white mount panel: 16px corners, 1px n4 hairline, the rest shadow, 12px gutters.",
+      "**Do** make anything pickable a chip: lead with its material swatch, lift it 2px on hover, and give it a teal edge when chosen.",
+      "**Do** keep teal for actions and the current choice, with one teal primary action per surface.",
+      "**Do** take every neutral from the n0 to n9 ramp.",
+      "**Do** build hierarchy from Hanken Grotesk weight (450 / 550 / 650) and the size ramp (11.5 / 12.5 / 13.5 / 16 / 18 / 24 / 34px).",
+      "**Do** keep the disclaimer in a pane foot under the plan, in caption type on n1.",
+      "**Do** code floors with their swatch: walnut below grade, verdigris ground, brass and sage above, slate roof.",
+      "**Do** show focus as a 2px teal outline offset 2px on every interactive element."
+    ],
+    "donts": [
+      "**Don't** add a dark theme or dark surfaces; the product is light only and the plan stays ink on paper.",
+      "**Don't** introduce a second accent colour, or use teal as decoration, emphasis or a heading colour.",
+      "**Don't** use material swatch colours for buttons, panels or text.",
+      "**Don't** put pickers, overlays or the disclaimer on top of the drawing.",
+      "**Don't** build a grey CAD cockpit or a grid of identical SaaS cards; panels are mount boards and choices are chips.",
+      "**Don't** use side-stripe borders on toasts or cards; state is a tinted card with a full hairline.",
+      "**Don't** use uppercase eyebrows, kickers or letter-spaced labels.",
+      "**Don't** float anything at rest; lift is reserved for hover and choice."
+    ]
+  }
+}

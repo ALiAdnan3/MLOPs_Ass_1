@@ -48,7 +48,7 @@ def main() -> int:
         if want("dashboard"):
             page.wait_for_timeout(8000)
             page.screenshot(path=str(OUT / "01b-dashboard.png"))
-        page.get_by_role("button", name="Design", exact=True).click()
+        page.get_by_role("button", name="Edit plan", exact=True).click()
         page.wait_for_timeout(1500)
         shots = [
             ("plan", "Plan", 1500),
